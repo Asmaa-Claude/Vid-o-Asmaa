@@ -1,135 +1,95 @@
-# Questionnaire « Quel est mon profil hormonal ? » — installation sur Systeme.io
+# Questionnaire « Quel est mon profil hormonal ? » : installation sur Systeme.io
 
-Des blocs de code à coller dans Systeme.io, aux couleurs de la charte Hormones en Clair
-(crème, sauge profond, boutons terracotta profond, Fraunces + DM Sans).
+**Un seul questionnaire, sur une seule page.** La femme répond aux questions (périménopause,
+ménopause, SOPK, tout est dedans), donne son prénom et son email, et son résultat
+s'affiche **directement à la fin, au même endroit**. Pas d'autre page à créer.
 
-| Fichier | Où le coller |
+## Le parcours
+
+1. Accueil : « Quel est mon profil hormonal ? », avec la mention « ce n'est pas un diagnostic ».
+2. Vérification de sécurité, avec le message d'alerte et le 3114 si besoin.
+3. Les 12 questions, une par écran, avec une barre de progression.
+4. Prénom, email, case de consentement obligatoire, case newsletter facultative.
+5. **Le résultat**, personnalisé selon ses réponses :
+   - son profil (périménopause, ménopause, SOPK ou contexte à explorer) ;
+   - le mécanisme en 30 secondes ;
+   - ses 3 gestes pour la semaine ;
+   - son objectif prioritaire ;
+   - si besoin : un second profil proche, une ligne « suivi médical », un rappel d'alerte ;
+   - un bouton « Réserver mon appel découverte ».
+
+## Les fichiers
+
+| Fichier | Rôle |
 |---|---|
-| `1-questionnaire.html` | Page « Questionnaire » (accueil, sécurité, 12 questions, consentement, aperçu du profil) |
-| `2-resultat-perimenopause.html` | Page « Résultat – Périménopause » |
-| `2-resultat-menopause.html` | Page « Résultat – Ménopause » |
-| `2-resultat-sopk.html` | Page « Résultat – SOPK » |
-| `2-resultat-contexte.html` | Page « Résultat – Contexte » |
+| `A-COLLER-SYSTEMEIO.html` | **Le code à coller** : environ 10 lignes seulement |
+| `VERSION-COMPLETE-A-COLLER.html` | Version de secours qui contient tout (environ 31 000 caractères) |
+| `hormones-en-clair-quiz.js` | Le questionnaire lui-même. La version courte va le chercher en ligne : rien à faire avec ce fichier |
 
-Chaque bloc de résultat fait moins de 4 000 caractères : il se colle sans problème dans
-l'élément « Code HTML ». Le texte s'affiche même si le JavaScript est bloqué ; le petit
-script en bas ajoute seulement les lignes personnalisées (objectif prioritaire, second
-profil, suivi médical).
+## Installation (5 minutes)
 
-## Comment ça marche
+1. Dans Systeme.io, crée un tunnel avec **une seule page** : « Questionnaire ».
+2. Dans l'éditeur, mets le fond de la page en crème `#F6F0E6`.
+3. Ajoute une section, puis l'élément **« Code HTML »** (Raw HTML).
+4. Colle tout le contenu de **`A-COLLER-SYSTEMEIO.html`**.
+5. Entre les guillemets, renseigne :
+   - `ctaUrl` : l'adresse de ta page de rendez-vous. Le bouton n'apparaît que si elle est remplie ;
+   - `instagramUrl` : ton Instagram (facultatif) ;
+   - `webhookUrl` : voir l'étape suivante.
+6. Enregistre, puis ouvre la page en **aperçu** pour tester. Dans l'éditeur lui-même, le bloc
+   peut rester vide : c'est normal.
 
-```
-Instagram (lien en bio)
-   ↓
-Page Questionnaire ── calcule le profil (tout se passe dans le navigateur)
-   ↓ redirige selon le profil
-Page d'inscription du profil (formulaire Systeme.io : prénom + email)
-   ↓ étape suivante du tunnel   → règle : tag du profil + séquence d'emails
-Page Résultat du profil (explication + 3 gestes)
-```
+**Si le questionnaire ne s'affiche pas en aperçu**, remplace le code par celui de
+`VERSION-COMPLETE-A-COLLER.html`. C'est exactement le même questionnaire, mais il ne dépend
+d'aucun lien externe.
 
-Les réponses détaillées (données de santé) **ne quittent jamais le navigateur** : seul le
-profil obtenu arrive dans Systeme.io, sous forme de tag.
+## Recevoir les contacts dans Systeme.io
 
-## Étape 1 : créer le tunnel (l'ordre des étapes compte)
+Le questionnaire envoie prénom, email et profil à une adresse « webhook ». Le plus simple
+est de passer par **Make** (offre gratuite suffisante) :
 
-Dans Systeme.io : **Tunnels → Créer** (objectif « Construire ta liste d'audience »).
-Crée les étapes **dans cet ordre**, pour que chaque inscription mène à son propre résultat :
+1. Dans Make : nouveau scénario → module **Webhooks › Custom webhook** → copie l'adresse
+   qu'il te donne et colle-la dans `webhookUrl`.
+2. Fais le questionnaire une fois : Make reconnaît automatiquement les informations reçues
+   (`prenom`, `email`, `profil`, `tag`, `newsletter`, `objectif`, `suivi_medical`,
+   `petit_dejeuner_sucre`).
+3. Ajoute le module Systeme.io (ou un module HTTP vers l'API Systeme.io avec ta clé API,
+   créée dans Systeme.io › Paramètres › Clé API publique) pour :
+   - **créer le contact** avec le prénom et l'email ;
+   - **ajouter le tag** reçu dans `tag` : `profil-perimenopause`, `profil-menopause`,
+     `profil-sopk` ou `profil-contexte` ;
+   - ajouter le tag `newsletter-ok` seulement si `newsletter` vaut `oui`.
+4. Dans Systeme.io, crée une **règle d'automatisation** par tag : « tag ajouté » → inscrire à
+   la campagne de bienvenue du profil (7 emails sur 14 jours, comme prévu dans ton document).
 
-1. Questionnaire
-2. Inscription – Périménopause → 3. Résultat – Périménopause
-4. Inscription – Ménopause → 5. Résultat – Ménopause
-6. Inscription – SOPK → 7. Résultat – SOPK
-8. Inscription – Contexte → 9. Résultat – Contexte
+Tant que `webhookUrl` est vide, le questionnaire fonctionne quand même, mais **les contacts
+ne sont enregistrés nulle part**. Ne le mets pas en lien dans ta bio avant cette étape.
 
-Astuce : construis la paire Périménopause (inscription + résultat), puis duplique-la 3 fois
-et change seulement le texte.
+> Les noms exacts des menus de Make et de Systeme.io peuvent varier légèrement.
 
-## Étape 2 : coller le questionnaire
+## Données personnelles
 
-1. Ouvre l'éditeur de la page **Questionnaire**.
-2. Ajoute une section, puis un élément **« Code HTML »** (Raw HTML).
-3. Colle **tout** le contenu de `1-questionnaire.html`.
-4. Dans le code, cherche `CONFIG` et remplace les 4 adresses `optinUrls` par les URL de tes
-   4 pages **d'inscription** (bouton « Copier l'URL » de chaque étape).
-5. Mets le fond de la page en crème `#F6F0E6` pour que le bloc se fonde dans la page.
+Les réponses détaillées (données de santé) **restent dans le navigateur** de la visiteuse.
+Seuls sont envoyés : prénom, email, profil, objectif, suivi médical (oui/non), petit-déjeuner
+sucré (oui/non) et choix newsletter.
 
-## Étape 3 : les 4 pages d'inscription
+## Tests réalisés
 
-Sur chaque page de capture :
+- Les 4 cas types du document donnent le bon résultat : 47 ans → Périménopause,
+  27 ans → SOPK, 56 ans → Ménopause, 33 ans sous pilule → Contexte à explorer.
+- Parcours complet sur téléphone : alerte de sécurité, réponses « Aucun » qui décochent les
+  autres, prénom et email obligatoires, résultat affiché, envoi des données au webhook.
 
-- **Titre** : « Ton résultat détaillé est prêt » (sauge profond `#3F5A4A`, police Fraunces).
-- **Texte** : « Indique ton prénom et ton email : je t'envoie ton explication et tes 3 gestes
-  pour cette semaine. »
-- **Formulaire** : champs Prénom + Email, champs sur fond sable clair, bouton terracotta
-  profond `#A0502F` avec texte crème : « Voir mon résultat ».
-- **Case à cocher (facultative, jamais pré-cochée)** : « Je souhaite recevoir la newsletter
-  Hormones en Clair et pouvoir m'en désinscrire à tout moment. »
-- **Mention sous le formulaire** : « Ce questionnaire est une orientation, pas un diagnostic.
-  Tes données ne sont jamais revendues ni partagées. » + lien vers ta politique de confidentialité.
-- **Action après envoi** : laisse le réglage par défaut, « aller à l'étape suivante »
-  (c'est la page Résultat du même profil, grâce à l'ordre de l'étape 1).
+## Avant de publier
 
-## Étape 4 : les 4 pages Résultat
-
-1. Ouvre la page **Résultat – Périménopause** → ajoute un élément **« Code HTML »**.
-2. Colle le contenu de `2-resultat-perimenopause.html`. Même chose pour les 3 autres pages,
-   avec le fichier du profil correspondant.
-3. Sous le bloc, ajoute un **bouton Systeme.io classique** (terracotta profond `#A0502F`,
-   texte crème) : « Réserver mon appel découverte », vers ta page de rendez-vous ou de
-   consultation. Tu peux ajouter un lien Instagram ou, plus tard, la liste d'attente du programme.
-4. Mets le fond de la page en crème `#F6F0E6`.
-
-Dans l'éditeur, le bloc s'affiche sans les lignes personnalisées : c'est normal, elles
-apparaissent seulement pour une visiteuse qui vient de faire le questionnaire.
-
-## Étape 5 : automatisations (tags + emails)
-
-Dans **Automatisations → Règles**, crée 4 règles (une par page d'inscription) :
-
-| Déclencheur : inscription au formulaire de… | Actions |
-|---|---|
-| Profil – Périménopause | Ajouter le tag `profil-perimenopause` + s'abonner à la campagne « Bienvenue – Périménopause » |
-| Profil – Ménopause | Tag `profil-menopause` + campagne « Bienvenue – Ménopause » |
-| Profil – SOPK | Tag `profil-sopk` + campagne « Bienvenue – SOPK » |
-| Profil – Contexte | Tag `profil-contexte` + campagne « Bienvenue – Contexte » |
-
-Chaque campagne suit le plan du document (7 emails sur 14 jours : résultat détaillé J0,
-mécanisme J1, mythe J3, assiette J5, histoire de patiente J8, erreurs fréquentes J11,
-programme et liste d'attente J14).
-
-> Les intitulés exacts des menus Systeme.io peuvent varier légèrement selon la version.
-
-## Personnaliser les textes
-
-- Textes des 4 résultats : directement dans chaque fichier `2-resultat-….html` (texte lisible, sans code à toucher).
-- Questions et réponses : `SAFETY` et `QUESTIONS` dans `1-questionnaire.html`.
-- Barème : fonction `computeScores` dans `1-questionnaire.html` (chaque ligne = une ligne
-  du tableau de la section 3 du document).
-- Numéros d'urgence : `numeroPrevention` (3114) et `numeroUrgence` (15) dans `CONFIG`.
-
-## Tests faits
-
-Barème vérifié avec les 4 cas types du document :
-
-| Cas | Score obtenu | Résultat |
-|---|---|---|
-| 47 ans, règles changées, bouffées, réveils 3 h | Péri 9 · Méno 3 · SOPK 0 | Périménopause ✓ |
-| 27 ans, irrégulières, SOPK diagnostiqué, acné, poils | SOPK 14 | SOPK ✓ |
-| 56 ans, plus de règles, bouffées, sécheresse | Méno 11 · Péri 2 | Ménopause ✓ |
-| 33 ans sous pilule, aucun signe | tous sous 5 | Contexte à explorer ✓ |
-
-Plus : grossesse → Contexte ; alerte de sécurité et ligne 3114 ; réponses « Aucun » qui
-décochent les autres ; parcours complet sur mobile.
-
-## À vérifier avant publication
-
-- [ ] Relire les textes des résultats et des alertes.
+- [ ] Relire les textes (questions, résultats, alertes).
 - [ ] Revérifier les numéros 3114 et 15.
-- [ ] Politique de confidentialité (données de santé : durée de conservation, droit
-      d'effacement) et lien sous chaque formulaire.
-- [ ] Newsletter hebdomadaire : ne l'envoyer qu'aux personnes qui ont coché la case
-      (par exemple avec une règle qui ajoute un tag `newsletter-ok` si la case est cochée,
-      selon ce que permet ton offre Systeme.io).
-- [ ] Faire le questionnaire toi-même avec chacun des 4 profils, sur téléphone, avant
-      de mettre le lien en bio.
+- [ ] Ajouter un lien vers ta politique de confidentialité sous le bloc.
+- [ ] Faire le questionnaire toi-même 4 fois (un par profil) et vérifier que le contact et
+      le bon tag arrivent dans Systeme.io.
+
+## Modifier un texte plus tard
+
+Les textes sont dans `hormones-en-clair-quiz.js` : `QUESTIONS` pour les questions,
+`RESULTS` pour les résultats. La version courte pointe vers une version figée du fichier :
+après une modification, il faut mettre à jour le lien. Le plus simple est de me demander.

@@ -1,0 +1,211 @@
+<!-- =====================================================================
+  HORMONES EN CLAIR — Résultat détaillé du questionnaire
+  Bloc 2/2 : à coller dans un élément « Code HTML personnalisé »
+  (Raw HTML) de la page « Résultat » (page de remerciement) du tunnel.
+
+  Le profil est lu depuis le navigateur (enregistré par le bloc 1).
+  Secours : l'adresse de la page peut contenir ?p=perimenopause
+  (ou menopause, sopk, contexte). Ex. : .../mon-resultat?p=sopk
+
+  ► À MODIFIER : seulement l'objet CONFIG.
+====================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
+<style>
+  .hecr{--creme:#F6F0E6;--sauge:#8FA68E;--sauge-pro:#3F5A4A;--terra:#C4704F;--terra-pro:#A0502F;--sable:#E8D9C4;--sable-clair:#F1E7D9;--brume:#DCE5DA;--encre:#5F6F63;
+    box-sizing:border-box;position:relative;overflow:hidden;max-width:680px;margin:0 auto;padding:40px 24px 32px;background:var(--creme);color:var(--sauge-pro);
+    font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;text-align:left;border-radius:16px}
+  .hecr *,.hecr *::before,.hecr *::after{box-sizing:border-box}
+  .hecr .deco{position:absolute;pointer-events:none;border-radius:50%}
+  .hecr .deco-1{width:180px;height:180px;background:var(--brume);top:-90px;right:-60px}
+  .hecr .deco-2{width:44px;height:44px;background:var(--terra);top:28px;right:34px}
+  .hecr .inner{position:relative}
+  .hecr .brand{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:18px;line-height:1.1;margin:0 0 28px}
+  .hecr .brand small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:12px;color:var(--encre);margin-top:4px}
+  .hecr h1,.hecr h2,.hecr h3{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--sauge-pro);margin:0 0 14px;letter-spacing:-.01em}
+  .hecr h1{font-size:clamp(28px,6.5vw,40px);line-height:1.15}
+  .hecr h2{font-size:clamp(21px,4.8vw,26px);line-height:1.25;margin-top:30px}
+  .hecr p{margin:0 0 14px}
+  .hecr .accent{color:var(--terra-pro)}
+  .hecr .label{display:inline-block;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--encre);margin-bottom:10px}
+  .hecr .chip{display:inline-block;background:var(--brume);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .hecr .box{background:var(--sable);border-radius:16px;padding:16px 18px;margin:16px 0}
+  .hecr .box p:last-child{margin:0}
+  .hecr .card{background:var(--brume);border-radius:16px;padding:20px}
+  .hecr ol.gestes{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:12px}
+  .hecr ol.gestes li{counter-increment:g;position:relative;background:var(--sable-clair);border-radius:16px;padding:16px 16px 16px 64px;min-height:64px}
+  .hecr ol.gestes li::before{content:counter(g);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--terra-pro);color:var(--creme);font:600 17px/36px 'DM Sans',sans-serif;text-align:center}
+  .hecr .cta{margin-top:30px;background:var(--sable-clair);border-radius:16px;padding:22px 20px;text-align:center}
+  .hecr .cta h3{font-size:22px;margin-bottom:8px}
+  .hecr .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;background:var(--terra-pro);color:var(--creme)!important;font:600 16px/1.2 'DM Sans',sans-serif;text-decoration:none!important;margin-top:6px}
+  .hecr .btn:focus-visible,.hecr a:focus-visible{outline:3px solid var(--sauge-pro);outline-offset:3px}
+  .hecr .link{color:var(--sauge-pro);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .hecr .footnote{margin-top:28px;padding-top:16px;border-top:2px solid var(--sable);font-size:13px;color:var(--encre)}
+  .hecr [hidden]{display:none!important}
+  @media (max-width:480px){.hecr{padding:32px 16px 24px;border-radius:0}.hecr .btn{width:100%}}
+</style>
+
+<div class="hecr" id="hec-result">
+  <span class="deco deco-1" aria-hidden="true"></span>
+  <span class="deco deco-2" aria-hidden="true"></span>
+  <div class="inner">
+    <p class="brand">Hormones en Clair<small>par Asmaa</small></p>
+    <div id="hecr-view"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     CONFIG — à personnaliser
+     Laisse une adresse vide ('') pour masquer le bouton correspondant.
+     ================================================================ */
+  var CONFIG = {
+    quizUrl: 'https://TON-DOMAINE.systeme.io/questionnaire',
+    // Bouton principal en bas du résultat (une seule terracotta par page)
+    cta: {
+      title: 'Envie d’être accompagnée ?',
+      text: 'On fait le point ensemble sur ton profil, tes habitudes et ce par quoi commencer, sans jargon et sans promesse miracle.',
+      button: 'Réserver mon appel découverte',
+      url: '' // ex. 'https://TON-DOMAINE.systeme.io/rendez-vous'
+    },
+    // Lien secondaire (liste d'attente du programme, Instagram, etc.)
+    secondaryLink: { text: 'Suivre Hormones en Clair sur Instagram', url: '' }
+  };
+
+  /* ================================================================
+     TEXTES DES RÉSULTATS (section 4 du document — à relire)
+     ================================================================ */
+  var RESULTS = {
+    perimenopause: {
+      name: 'Profil périménopause', short: 'la périménopause',
+      quote: 'Ton corps n’est pas en panne : il traverse une période de transition.',
+      text: 'Avant la ménopause, les hormones ne baissent pas d’un coup : elles fluctuent, parfois fortement, pendant plusieurs années. ' +
+            'C’est ce qui explique des règles qui changent, un sommeil plus léger, une humeur plus fragile ou des bouffées. ' +
+            'Ce n’est ni dans ta tête, ni un manque de volonté.',
+      gestes: [
+        'Mets 25 à 30 g de protéines au petit-déjeuner (œufs, skyr, fromage blanc, tofu, jambon) pour stabiliser l’énergie.',
+        'Arrête le café après 14 h et limite l’alcool le soir : tous deux perturbent le sommeil et les bouffées.',
+        'Marche 10 minutes après le déjeuner, un geste simple pour l’énergie et la glycémie.'
+      ]
+    },
+    menopause: {
+      name: 'Profil ménopause', short: 'la ménopause',
+      quote: 'Ton corps a trouvé un nouvel équilibre hormonal, et tu peux l’accompagner.',
+      text: 'Après la ménopause, les œstrogènes restent durablement bas. Cela influence les os, les muscles, le sommeil, ' +
+            'la sécheresse des muqueuses et la façon dont le corps stocke la graisse, surtout au ventre. ' +
+            'Des solutions existent, dont certaines relèvent d’un avis médical : parles-en avec ton médecin ou ta sage-femme.',
+      gestes: [
+        'Mets des protéines à chaque repas pour protéger tes muscles.',
+        'Pense calcium au quotidien : produits laitiers, sardines, amandes, légumes verts, eaux riches en calcium.',
+        'Fais 2 séances de renforcement musculaire par semaine, même courtes, avec des charges légères.'
+      ]
+    },
+    sopk: {
+      name: 'Profil SOPK', short: 'un SOPK',
+      quote: 'Ce n’est pas ta faute : ton métabolisme a ses propres règles, et on peut les apprivoiser.',
+      text: 'Dans le SOPK, l’ovulation est irrégulière et l’insuline est souvent plus difficile à réguler, ce qui peut favoriser ' +
+            'fringales, prise de poids, acné et cycles longs. L’alimentation et l’activité physique sont des leviers majeurs, ' +
+            'en complément du suivi médical. Si ton SOPK n’est pas diagnostiqué, parles-en à ton médecin ou à ta gynécologue.',
+      gestes: [
+        'Remplace le petit-déjeuner sucré par un petit-déjeuner salé ou riche en protéines.',
+        'Commence le repas par les légumes ou les crudités, puis les protéines, et garde le pain ou les féculents pour la fin.',
+        'Marche 10 minutes après le repas le plus copieux de la journée.'
+      ]
+    },
+    contexte: {
+      name: 'Contexte à explorer', short: '',
+      quote: 'Ton profil ne rentre pas dans une case, et c’est normal : on regarde plus finement.',
+      text: 'Tes réponses ne dessinent pas un profil net, ou ta situation (grossesse, allaitement, contraception hormonale, ' +
+            'absence de règles) rend l’analyse trop incertaine par questionnaire. Un échange avec un professionnel de santé ' +
+            'sera plus utile qu’une étiquette.',
+      gestes: [
+        'Note pendant 2 semaines tes règles, ton sommeil, ton énergie et ton humeur : ce journal aide beaucoup en consultation.',
+        'Construis tes repas avec une source de protéines, des légumes et un féculent.',
+        'Prends rendez-vous avec ton médecin si un symptôme t’inquiète ou dure.'
+      ]
+    }
+  };
+
+  var PRIORITIES = { A: 'ton énergie', B: 'ton sommeil', C: 'ton poids', D: 'tes cycles', E: 'tes bouffées de chaleur', F: 'comprendre ce qui t’arrive' };
+
+  /* ================================================================
+     LECTURE DU PROFIL
+     ================================================================ */
+  function readData() {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem('hec_profil') || 'null'); } catch (e) { data = null; }
+    var params = new URLSearchParams(window.location.search);
+    var p = params.get('p');
+    if (p && RESULTS[p] && (!data || data.profile !== p)) {
+      data = { profile: p, secondary: params.get('s') || '', medical: params.get('m') === '1', priority: params.get('o') || '' };
+    }
+    if (data && !RESULTS[data.profile]) data = null;
+    if (data && data.secondary && !RESULTS[data.secondary]) data.secondary = '';
+    return data;
+  }
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var view = document.getElementById('hecr-view');
+  var d = readData();
+
+  if (!d) {
+    view.innerHTML =
+      '<h1>Ton résultat n’a pas été retrouvé</h1>' +
+      '<p>Pas d’inquiétude : il t’a aussi été envoyé par email. Tu peux également refaire le questionnaire, il ne prend que 3 minutes.</p>' +
+      (CONFIG.quizUrl ? '<a class="btn" href="' + esc(CONFIG.quizUrl) + '">Refaire le questionnaire</a>' : '');
+    return;
+  }
+
+  var r = RESULTS[d.profile];
+  var html =
+    '<span class="label">Ton résultat détaillé</span>' +
+    '<div><span class="chip">' + esc(r.name) + '</span></div>' +
+    '<h1>' + esc(r.quote) + '</h1>';
+
+  if (d.priority && PRIORITIES[d.priority]) {
+    html += '<p>Tu m’as dit vouloir améliorer en priorité <strong>' + esc(PRIORITIES[d.priority]) + '</strong>. ' +
+            'Voici par où commencer.</p>';
+  }
+
+  html += '<h2>Le mécanisme en 30 secondes</h2><p>' + esc(r.text) + '</p>';
+
+  if (d.secondary) {
+    html += '<div class="box"><p>Tu présentes aussi des signes de <strong>' + esc(RESULTS[d.secondary].short) + '</strong>. ' +
+            'Les deux profils sont proches : les gestes ci-dessous restent un très bon point de départ.</p></div>';
+  }
+  if (d.medical) {
+    html += '<div class="box"><p>Tu as indiqué une thyroïde, un diabète (ou prédiabète) ou une endométriose. ' +
+            'Ces situations méritent un suivi médical : les conseils ci-dessous viennent en <strong>complément</strong>, jamais à la place.</p></div>';
+  }
+
+  html += '<h2>Tes 3 gestes <span class="accent">dès cette semaine</span></h2>' +
+          '<div class="card"><ol class="gestes">' +
+          r.gestes.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') +
+          '</ol></div>' +
+          '<p style="margin-top:16px">Un geste à la fois : choisis celui qui te paraît le plus simple et commence demain.</p>';
+
+  html += '<div class="cta">' +
+          '<h3>Chaque semaine : un mécanisme, un geste, une assiette</h3>' +
+          '<p>Tu vas recevoir ton résultat par email, puis quelques messages pour aller plus loin sur ton profil.</p>';
+  if (CONFIG.cta.url) {
+    html += '<p style="margin-top:18px"><strong>' + esc(CONFIG.cta.title) + '</strong><br>' + esc(CONFIG.cta.text) + '</p>' +
+            '<a class="btn" href="' + esc(CONFIG.cta.url) + '">' + esc(CONFIG.cta.button) + '</a>';
+  }
+  if (CONFIG.secondaryLink.url) {
+    html += '<p style="margin:14px 0 0"><a class="link" href="' + esc(CONFIG.secondaryLink.url) + '">' + esc(CONFIG.secondaryLink.text) + '</a></p>';
+  }
+  html += '</div>';
+
+  html += '<p class="footnote">Ce résultat est une orientation, pas un diagnostic. Si un symptôme t’inquiète, dure ou s’aggrave, ' +
+          'consulte ton médecin. Ne modifie jamais un traitement sans avis médical.</p>';
+
+  view.innerHTML = html;
+})();
+</script>

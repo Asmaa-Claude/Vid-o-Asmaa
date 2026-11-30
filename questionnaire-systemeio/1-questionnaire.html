@@ -1,0 +1,459 @@
+<!-- =====================================================================
+  HORMONES EN CLAIR — Questionnaire « Quel est mon profil hormonal ? »
+  Bloc 1/2 : à coller dans un élément « Code HTML personnalisé »
+  (Raw HTML) de la page « Questionnaire » de ton tunnel Systeme.io.
+
+  ► À MODIFIER : seulement l'objet CONFIG (cherche « CONFIG » plus bas).
+  Les réponses restent dans le navigateur de la visiteuse : seul le
+  profil obtenu est transmis (via les pages d'inscription par profil).
+====================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
+<style>
+  .hec{--creme:#F6F0E6;--sauge:#8FA68E;--sauge-pro:#3F5A4A;--terra:#C4704F;--terra-pro:#A0502F;--sable:#E8D9C4;--sable-clair:#F1E7D9;--brume:#DCE5DA;--encre:#5F6F63;
+    box-sizing:border-box;position:relative;overflow:hidden;max-width:680px;margin:0 auto;padding:40px 24px 32px;background:var(--creme);color:var(--sauge-pro);
+    font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;text-align:left;border-radius:16px}
+  .hec *,.hec *::before,.hec *::after{box-sizing:border-box}
+  .hec .deco{position:absolute;pointer-events:none;border-radius:50%}
+  .hec .deco-1{width:180px;height:180px;background:var(--brume);top:-90px;right:-60px}
+  .hec .deco-2{width:44px;height:44px;background:var(--terra);top:28px;right:34px}
+  .hec .inner{position:relative}
+  .hec .brand{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:18px;line-height:1.1;margin:0 0 28px;color:var(--sauge-pro)}
+  .hec .brand small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:12px;color:var(--encre);margin-top:4px}
+  .hec h1,.hec h2{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--sauge-pro);margin:0 0 16px;letter-spacing:-.01em}
+  .hec h1{font-size:clamp(30px,7vw,44px);line-height:1.1}
+  .hec h2{font-size:clamp(22px,5vw,28px);line-height:1.2}
+  .hec p{margin:0 0 14px}
+  .hec .accent{color:var(--terra-pro)}
+  .hec .lead{font-size:18px}
+  .hec .muted{color:var(--encre);font-size:14px}
+  .hec .label{display:inline-block;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--encre);margin-bottom:10px}
+  .hec .box{background:var(--sable);border-radius:16px;padding:16px 18px;margin:18px 0}
+  .hec .box p:last-child{margin:0}
+  .hec .alert{background:var(--sable);border-left:6px solid var(--terra-pro);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+  .hec .alert strong{color:var(--terra-pro)}
+  .hec .progress{height:8px;background:var(--brume);border-radius:99px;margin:0 0 8px;overflow:hidden}
+  .hec .progress span{display:block;height:100%;background:var(--sauge);border-radius:99px;transition:width .3s ease}
+  .hec .step-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--encre);margin-bottom:22px;letter-spacing:.04em;text-transform:uppercase}
+  .hec fieldset{border:0;margin:0;padding:0;min-width:0}
+  .hec legend{padding:0;margin:0 0 6px;width:100%}
+  .hec .hint{font-size:14px;color:var(--encre);margin:0 0 18px}
+  .hec .options{display:grid;gap:10px;margin:0 0 24px}
+  .hec .opt{position:relative;display:flex;align-items:flex-start;gap:12px;background:var(--sable-clair);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;transition:background .15s,border-color .15s;font-size:16px;line-height:1.4;color:var(--sauge-pro)}
+  .hec .opt:hover{background:var(--sable)}
+  .hec .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .hec .opt .mark{flex:0 0 22px;width:22px;height:22px;margin-top:1px;border:2px solid var(--sauge-pro);border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center}
+  .hec .opt.multi .mark{border-radius:7px}
+  .hec .opt input:checked + .mark{background:var(--sauge-pro)}
+  .hec .opt input:checked + .mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--creme)}
+  .hec .opt.multi input:checked + .mark::after{width:10px;height:6px;border-radius:0;background:none;border-left:2px solid var(--creme);border-bottom:2px solid var(--creme);transform:rotate(-45deg) translate(1px,-1px)}
+  .hec .opt:has(input:checked){background:var(--brume);border-color:var(--sauge-pro)}
+  .hec .opt:has(input:focus-visible){outline:3px solid var(--terra-pro);outline-offset:2px}
+  .hec .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hec .btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 28px;border:0;border-radius:999px;background:var(--terra-pro);color:var(--creme);font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+  .hec .btn:hover{transform:translateY(-1px)}
+  .hec .btn:focus-visible,.hec .link:focus-visible{outline:3px solid var(--sauge-pro);outline-offset:3px}
+  .hec .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  .hec .link{appearance:none;background:none;border:0;padding:8px 4px;font:600 15px 'DM Sans',sans-serif;color:var(--sauge-pro);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .hec .err{color:var(--terra-pro);font-weight:600;font-size:14px;margin:-12px 0 16px;min-height:1px}
+  .hec .profile-chip{display:inline-block;background:var(--brume);color:var(--sauge-pro);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .hec .quote{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,4.6vw,24px);line-height:1.3;margin:0 0 18px}
+  .hec .footnote{margin-top:28px;padding-top:16px;border-top:2px solid var(--sable);font-size:13px;color:var(--encre)}
+  .hec [hidden]{display:none!important}
+  @media (max-width:480px){.hec{padding:32px 16px 24px;border-radius:0}.hec .nav .btn{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){.hec *{transition:none!important}}
+</style>
+
+<div class="hec" id="hec-quiz" aria-live="polite">
+  <span class="deco deco-1" aria-hidden="true"></span>
+  <span class="deco deco-2" aria-hidden="true"></span>
+  <div class="inner">
+    <p class="brand">Hormones en Clair<small>par Asmaa</small></p>
+    <div id="hec-view"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     CONFIG — la seule partie à personnaliser
+     ================================================================ */
+  var CONFIG = {
+    // Adresse de la page d'inscription (étape « Opt-in ») de chaque profil.
+    // Copie l'URL de chaque étape de ton tunnel Systeme.io.
+    optinUrls: {
+      perimenopause: 'https://TON-DOMAINE.systeme.io/profil-perimenopause',
+      menopause:     'https://TON-DOMAINE.systeme.io/profil-menopause',
+      sopk:          'https://TON-DOMAINE.systeme.io/profil-sopk',
+      contexte:      'https://TON-DOMAINE.systeme.io/profil-contexte'
+    },
+    // Numéros d'urgence (à revérifier avant publication)
+    numeroPrevention: '3114',
+    numeroUrgence: '15'
+  };
+
+  /* ================================================================
+     CONTENU (repris du document « Quel est mon profil hormonal ? »)
+     ================================================================ */
+  var SAFETY = {
+    id: 'S0', multi: true, exclusive: 'F',
+    title: 'Avant de commencer, as-tu vécu l’un de ces signes récemment ?',
+    hint: 'Plusieurs réponses possibles. C’est une simple vérification de sécurité.',
+    options: [
+      ['A', 'Saignements après 12 mois sans règles'],
+      ['B', 'Règles très abondantes (changer de protection toutes les heures) ou saignements entre les règles'],
+      ['C', 'Perte de poids importante sans explication'],
+      ['D', 'Douleur dans la poitrine, palpitations ou essoufflement inhabituels'],
+      ['E', 'Idées noires ou sentiment de ne plus en pouvoir'],
+      ['F', 'Aucun de ces signes']
+    ]
+  };
+
+  var SECTIONS = { 1: 'Ta situation', 2: 'Ton corps', 3: 'Ton quotidien' };
+
+  var QUESTIONS = [
+    { id: 'Q1', section: 1, title: 'Quel âge as-tu ?', options: [
+      ['A', 'Moins de 30 ans'], ['B', '30 à 34 ans'], ['C', '35 à 39 ans'], ['D', '40 à 44 ans'],
+      ['E', '45 à 49 ans'], ['F', '50 à 54 ans'], ['G', '55 ans et plus']] },
+    { id: 'Q2', section: 1, title: 'Comment sont tes règles ?', options: [
+      ['A', 'Régulières (tous les 21 à 35 jours)'],
+      ['B', 'Irrégulières depuis toujours (cycles de plus de 35 jours ou moins de 8 règles par an)'],
+      ['C', 'Elles ont changé ces 1 à 2 dernières années (plus courtes, plus longues, plus abondantes, sautées)'],
+      ['D', 'Absentes depuis 12 mois ou plus'],
+      ['E', 'Je n’en ai pas ou je ne peux pas les interpréter (contraception hormonale, stérilet hormonal, opération)'],
+      ['F', 'Je suis enceinte, j’allaite ou je viens d’accoucher']] },
+    { id: 'Q3', section: 1, multi: true, exclusive: 'E', title: 'Un diagnostic t’a-t-il déjà été donné ?', options: [
+      ['A', 'SOPK (syndrome des ovaires polykystiques)'], ['B', 'Un problème de thyroïde'],
+      ['C', 'Un diabète ou un prédiabète'], ['D', 'Une endométriose'], ['E', 'Aucun']] },
+    { id: 'Q4', section: 2, multi: true, exclusive: 'H', title: 'Quels signes reconnais-tu ?', options: [
+      ['A', 'Bouffées de chaleur ou sueurs nocturnes'], ['B', 'Sécheresse vaginale'],
+      ['C', 'Acné ou peau grasse'], ['D', 'Poils plus nombreux ou plus foncés (menton, ventre)'],
+      ['E', 'Chute de cheveux'], ['F', 'Syndrome prémenstruel marqué'],
+      ['G', 'Seins douloureux avant les règles'], ['H', 'Aucun de ces signes']] },
+    { id: 'Q5', section: 2, title: 'Et ton poids ?', options: [
+      ['A', 'Stable'], ['B', 'Prise récente, surtout au ventre'],
+      ['C', 'Prise ancienne, difficile à perdre malgré mes efforts']] },
+    { id: 'Q6', section: 2, title: 'Les fringales de sucre ?', options: [
+      ['A', 'Rarement'], ['B', 'Souvent, surtout l’après-midi ou le soir']] },
+    { id: 'Q7', section: 2, multi: true, exclusive: 'D', title: 'Ton sommeil ?', options: [
+      ['A', 'Je m’endors difficilement'], ['B', 'Je me réveille vers 3 ou 4 h'],
+      ['C', 'Je me réveille en sueur'], ['D', 'Plutôt bon']] },
+    { id: 'Q8', section: 3, title: 'Ton énergie ?', options: [
+      ['A', 'Coup de barre en milieu d’après-midi'], ['B', 'Fatigue constante'], ['C', 'Plutôt bonne']] },
+    { id: 'Q9', section: 3, multi: true, exclusive: 'D', title: 'Ton humeur ?', options: [
+      ['A', 'Irritabilité'], ['B', 'Anxiété'], ['C', 'Moral en baisse'], ['D', 'Plutôt stable']] },
+    { id: 'Q10', section: 3, multi: true, exclusive: 'C', title: 'Ta digestion ?', options: [
+      ['A', 'Ballonnements'], ['B', 'Constipation'], ['C', 'Plutôt tranquille']] },
+    { id: 'Q11', section: 3, title: 'Ton petit-déjeuner habituel ?', options: [
+      ['A', 'Sucré (céréales, tartines, jus, viennoiserie)'],
+      ['B', 'Salé ou riche en protéines (œufs, fromage blanc, jambon)'],
+      ['C', 'Café seul ou rien']] },
+    { id: 'Q12', section: 3, title: 'Ce que tu veux améliorer en premier ?', options: [
+      ['A', 'Mon énergie'], ['B', 'Mon sommeil'], ['C', 'Mon poids'], ['D', 'Mes cycles'],
+      ['E', 'Mes bouffées de chaleur'], ['F', 'Comprendre ce qui m’arrive']] }
+  ];
+
+  var PROFILES = {
+    perimenopause: { name: 'Profil périménopause', short: 'la périménopause',
+      quote: 'Ton corps n’est pas en panne : il traverse une période de transition.' },
+    menopause: { name: 'Profil ménopause', short: 'la ménopause',
+      quote: 'Ton corps a trouvé un nouvel équilibre hormonal, et tu peux l’accompagner.' },
+    sopk: { name: 'Profil SOPK', short: 'un SOPK',
+      quote: 'Ce n’est pas ta faute : ton métabolisme a ses propres règles, et on peut les apprivoiser.' },
+    contexte: { name: 'Contexte à explorer', short: '',
+      quote: 'Ton profil ne rentre pas dans une case, et c’est normal : on regarde plus finement.' }
+  };
+
+  /* ================================================================
+     SCORE (section 3 du document)
+     ================================================================ */
+  function has(a, id, letter) {
+    var v = a[id];
+    return Array.isArray(v) ? v.indexOf(letter) !== -1 : v === letter;
+  }
+
+  function computeScores(a) {
+    var s = { perimenopause: 0, menopause: 0, sopk: 0 };
+    function add(p, m, k) { s.perimenopause += p; s.menopause += m; s.sopk += k; }
+    // Q1 âge
+    if (has(a, 'Q1', 'A') || has(a, 'Q1', 'B')) add(0, 0, 1);
+    if (has(a, 'Q1', 'C')) add(1, 0, 1);
+    if (has(a, 'Q1', 'D') || has(a, 'Q1', 'E')) add(2, 0, 0);
+    if (has(a, 'Q1', 'F')) add(1, 2, 0);
+    if (has(a, 'Q1', 'G')) add(0, 2, 0);
+    // Q2 règles
+    if (has(a, 'Q2', 'B')) add(0, 0, 4);
+    if (has(a, 'Q2', 'C')) add(4, 0, 0);
+    if (has(a, 'Q2', 'D')) add(0, 5, 0);
+    // Q3 diagnostic
+    if (has(a, 'Q3', 'A')) add(0, 0, 5);
+    // Q4 signes
+    if (has(a, 'Q4', 'A')) add(2, 2, 0);
+    if (has(a, 'Q4', 'B')) add(0, 2, 0);
+    if (has(a, 'Q4', 'C')) add(0, 0, 2);
+    if (has(a, 'Q4', 'D')) add(0, 0, 2);
+    if (has(a, 'Q4', 'E')) add(0, 0, 1);
+    if (has(a, 'Q4', 'F')) add(1, 0, 0);
+    if (has(a, 'Q4', 'G')) add(1, 0, 0);
+    // Q5 poids
+    if (has(a, 'Q5', 'B')) add(1, 1, 0);
+    if (has(a, 'Q5', 'C')) add(0, 0, 1);
+    // Q6 fringales
+    if (has(a, 'Q6', 'B')) add(0, 0, 1);
+    // Q7 sommeil
+    if (has(a, 'Q7', 'B')) add(1, 1, 0);
+    if (has(a, 'Q7', 'C')) add(1, 1, 0);
+    // Q9 humeur (irritabilité OU anxiété : +1 une seule fois)
+    if (has(a, 'Q9', 'A') || has(a, 'Q9', 'B')) add(1, 0, 0);
+    return s;
+  }
+
+  function computeResult(a) {
+    var scores = computeScores(a);
+    var order = ['perimenopause', 'menopause', 'sopk']; // départage en cas d'égalité
+    var ranked = order.slice().sort(function (x, y) {
+      return (scores[y] - scores[x]) || (order.indexOf(x) - order.indexOf(y));
+    });
+    var top = ranked[0], second = ranked[1];
+    var threshold = has(a, 'Q2', 'E') ? 5 : 6;
+    var profile, secondary = '';
+    if (has(a, 'Q2', 'F')) profile = 'contexte';                    // règle 1
+    else if (scores[top] < threshold) profile = 'contexte';          // règle 2
+    else {
+      profile = top;
+      if (scores[second] > 0 && scores[top] - scores[second] < 2) secondary = second; // règle 3
+    }
+    var medical = has(a, 'Q3', 'B') || has(a, 'Q3', 'C') || has(a, 'Q3', 'D');      // règle 4
+    return {
+      profile: profile, secondary: secondary, medical: medical, scores: scores,
+      priority: a.Q12 || '', sweetBreakfast: has(a, 'Q11', 'A'),
+      alert: (a.S0 || []).filter(function (x) { return x !== 'F'; }).length > 0,
+      date: new Date().toISOString()
+    };
+  }
+
+  /* ================================================================
+     AFFICHAGE
+     ================================================================ */
+  var root = document.getElementById('hec-quiz');
+  var view = document.getElementById('hec-view');
+  var answers = {};
+  var step = -1;            // -1 accueil, 0 sécurité, 1..12 questions, 13 consentement
+  var alertShown = false;
+  var onAlert = false;     // écran d'alerte affiché
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function scrollTop() {
+    var r = root.getBoundingClientRect();
+    if (r.top < 0) window.scrollTo({ top: window.pageYOffset + r.top - 16, behavior: 'smooth' });
+  }
+
+  function focusHeading() {
+    var h = view.querySelector('h1,h2,legend');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function render(html) { view.innerHTML = html; scrollTop(); focusHeading(); }
+
+  function renderIntro() {
+    render(
+      '<span class="label">Questionnaire · 3 minutes</span>' +
+      '<h1>Quel est mon <span class="accent">profil hormonal</span> ?</h1>' +
+      '<p class="lead">Fatigue, sommeil, cycles, poids… Tu sens que quelque chose a changé ? ' +
+      'Réponds à 12 questions simples pour comprendre ce qui se passe dans ton corps, ' +
+      'et reçois 3 gestes à mettre en place dès cette semaine.</p>' +
+      '<div class="box"><p class="muted" style="margin:0">Ce questionnaire est un outil d’auto-évaluation et d’information. ' +
+      'Il ne pose pas de diagnostic et ne remplace pas une consultation médicale.</p></div>' +
+      '<div class="nav"><button type="button" class="btn" data-act="start">Je commence →</button></div>'
+    );
+  }
+
+  function questionHtml(q, meta) {
+    var cur = answers[q.id];
+    var type = q.multi ? 'checkbox' : 'radio';
+    var opts = q.options.map(function (o) {
+      var checked = q.multi ? (cur || []).indexOf(o[0]) !== -1 : cur === o[0];
+      return '<label class="opt' + (q.multi ? ' multi' : '') + '">' +
+        '<input type="' + type + '" name="' + q.id + '" value="' + o[0] + '"' + (checked ? ' checked' : '') + '>' +
+        '<span class="mark" aria-hidden="true"></span><span>' + esc(o[1]) + '</span></label>';
+    }).join('');
+    var hint = q.hint || (q.multi ? 'Plusieurs réponses possibles.' : 'Une seule réponse.');
+    return meta +
+      '<form novalidate data-q="' + q.id + '"><fieldset>' +
+      '<legend><h2>' + esc(q.title) + '</h2></legend>' +
+      '<p class="hint">' + esc(hint) + '</p>' +
+      '<div class="options">' + opts + '</div></fieldset>' +
+      '<p class="err" role="alert"></p>' +
+      '<div class="nav">' +
+        (step > -1 ? '<button type="button" class="link" data-act="back">← Retour</button>' : '<span></span>') +
+        '<button type="submit" class="btn"' + (isAnswered(q) ? '' : ' disabled') + '>Suivant →</button>' +
+      '</div></form>';
+  }
+
+  function isAnswered(q) {
+    var v = answers[q.id];
+    return q.multi ? !!(v && v.length) : !!v;
+  }
+
+  function metaHtml(label, n) {
+    var total = QUESTIONS.length;
+    var pct = Math.round((n / (total + 1)) * 100);
+    return '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="step-meta"><span>' + esc(label) + '</span><span>' + (n > 0 && n <= total ? n + ' / ' + total : '') + '</span></div>';
+  }
+
+  function currentQuestion() {
+    if (step === 0) return SAFETY;
+    return QUESTIONS[step - 1];
+  }
+
+  function renderStep() {
+    onAlert = false;
+    if (step === -1) return renderIntro();
+    if (step === QUESTIONS.length + 1) return renderConsent();
+    var q = currentQuestion();
+    var label = step === 0 ? 'Vérification de sécurité' : SECTIONS[q.section];
+    render(questionHtml(q, metaHtml(label, step)));
+  }
+
+  function renderAlert() {
+    onAlert = true;
+    var sel = answers.S0 || [];
+    var dark = sel.indexOf('E') !== -1
+      ? '<div class="alert"><p style="margin:0"><strong>Si tu te sens en danger ou que c’est trop lourd</strong>, appelle le <strong>' +
+        esc(CONFIG.numeroPrevention) + '</strong> (numéro national de prévention du suicide, gratuit, 24 h/24) ou le <strong>' +
+        esc(CONFIG.numeroUrgence) + '</strong> en cas d’urgence.</p></div>'
+      : '';
+    render(
+      metaHtml('Vérification de sécurité', 0) +
+      '<h2>Merci d’avoir répondu avec franchise.</h2>' + dark +
+      '<div class="alert"><p style="margin:0">Certains des signes que tu as cochés méritent l’avis d’un professionnel de santé ' +
+      'avant tout conseil alimentaire. Je te recommande d’en parler <strong>rapidement</strong> à ton médecin ou à ta sage-femme. ' +
+      'Tu peux ensuite continuer le questionnaire, mais il ne remplace pas cet avis.</p></div>' +
+      '<div class="nav"><button type="button" class="link" data-act="back">← Modifier ma réponse</button>' +
+      '<button type="button" class="btn" data-act="continue">J’ai compris, je continue →</button></div>'
+    );
+  }
+
+  function renderConsent() {
+    render(
+      metaHtml('Dernière étape', QUESTIONS.length + 1) +
+      '<h2>Merci, c’est presque fini !</h2>' +
+      '<p>Tes réponses restent sur ton téléphone ou ton ordinateur : elles servent uniquement à calculer ton profil.</p>' +
+      '<form novalidate data-consent="1">' +
+      '<label class="opt multi"><input type="checkbox" name="consent" value="1"><span class="mark" aria-hidden="true"></span>' +
+      '<span>J’accepte que mes réponses soient utilisées pour générer mon résultat. <em>(obligatoire)</em></span></label>' +
+      '<p class="err" role="alert" style="margin-top:8px"></p>' +
+      '<div class="nav" style="margin-top:20px"><button type="button" class="link" data-act="back">← Retour</button>' +
+      '<button type="submit" class="btn" disabled>Voir mon profil →</button></div></form>'
+    );
+  }
+
+  function renderTeaser(res) {
+    var p = PROFILES[res.profile];
+    var also = res.secondary
+      ? '<p>Tu présentes aussi des signes de <strong>' + esc(PROFILES[res.secondary].short) + '</strong> : on en parle dans ton résultat détaillé.</p>'
+      : '';
+    var url = CONFIG.optinUrls[res.profile];
+    render(
+      '<span class="label">Ton résultat</span>' +
+      '<div><span class="profile-chip">' + esc(p.name) + '</span></div>' +
+      '<p class="quote">' + esc(p.quote) + '</p>' + also +
+      '<div class="box"><p><strong>Ton résultat détaillé t’attend :</strong> ce qui se passe dans ton corps, expliqué simplement, ' +
+      'et <span class="accent"><strong>3 gestes à faire dès cette semaine</strong></span>.</p>' +
+      '<p class="muted">Indique ton prénom et ton email sur la page suivante pour le recevoir.</p></div>' +
+      '<div class="nav"><a class="btn" href="' + esc(buildUrl(url, res)) + '">Recevoir mon résultat détaillé →</a></div>' +
+      '<p class="footnote">Ce résultat est une orientation, pas un diagnostic. Si un symptôme t’inquiète, dure ou s’aggrave, ' +
+      'consulte ton médecin. Ne modifie jamais un traitement sans avis médical.</p>'
+    );
+  }
+
+  function buildUrl(base, res) {
+    var q = 'p=' + res.profile + (res.secondary ? '&s=' + res.secondary : '') + (res.medical ? '&m=1' : '') +
+            (res.priority ? '&o=' + res.priority : '');
+    return base + (base.indexOf('?') === -1 ? '?' : '&') + q;
+  }
+
+  function saveResult(res) {
+    try { localStorage.setItem('hec_profil', JSON.stringify(res)); } catch (e) { /* navigation privée : l'URL prend le relais */ }
+  }
+
+  /* ---------- Interactions ---------- */
+  view.addEventListener('change', function (e) {
+    var input = e.target;
+    var form = input.form;
+    if (!form) return;
+    if (form.getAttribute('data-consent')) {
+      form.querySelector('button[type=submit]').disabled = !input.checked;
+      return;
+    }
+    var q = currentQuestion();
+    if (q.multi) {
+      var boxes = form.querySelectorAll('input[name="' + q.id + '"]');
+      if (input.checked && q.exclusive) {
+        Array.prototype.forEach.call(boxes, function (b) {
+          if (input.value === q.exclusive ? b !== input : b.value === q.exclusive) b.checked = false;
+        });
+      }
+      answers[q.id] = Array.prototype.filter.call(boxes, function (b) { return b.checked; })
+                                        .map(function (b) { return b.value; });
+    } else {
+      answers[q.id] = input.value;
+    }
+    form.querySelector('button[type=submit]').disabled = !isAnswered(q);
+    if (!q.multi) { // passage automatique pour les choix uniques
+      var at = step;
+      setTimeout(function () { if (step === at && !onAlert && view.contains(form)) next(); }, 260);
+    }
+  });
+
+  view.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    if (form.getAttribute('data-consent')) {
+      if (!form.consent.checked) { form.querySelector('.err').textContent = 'Merci de cocher la case pour voir ton résultat.'; return; }
+      var res = computeResult(answers);
+      saveResult(res);
+      renderTeaser(res);
+      return;
+    }
+    var q = currentQuestion();
+    if (!isAnswered(q)) { form.querySelector('.err').textContent = 'Choisis au moins une réponse pour continuer.'; return; }
+    next();
+  });
+
+  view.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'start') { step = 0; renderStep(); }
+    else if (act === 'back') { back(); }
+    else if (act === 'continue') { alertShown = true; step = 1; renderStep(); }
+  });
+
+  function next() {
+    if (step === 0) {
+      var risky = (answers.S0 || []).some(function (x) { return x !== 'F'; });
+      if (risky && !alertShown) { renderAlert(); return; }
+    }
+    step += 1; renderStep();
+  }
+
+  function back() {
+    if (onAlert) { onAlert = false; renderStep(); return; }                    // alerte -> question de sécurité
+    if (step === 1 && alertShown) { alertShown = false; step = 0; renderStep(); return; }
+    step -= 1; renderStep();
+  }
+
+  // Exposé pour les tests (sans effet sur la page)
+  window.HEC_QUIZ = { computeScores: computeScores, computeResult: computeResult };
+
+  renderIntro();
+})();
+</script>

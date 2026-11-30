@@ -1,44 +1,57 @@
 # Questionnaire « Quel est mon profil hormonal ? » — installation sur Systeme.io
 
-Deux blocs de code à coller dans Systeme.io, aux couleurs de la charte Hormones en Clair
+Des blocs de code à coller dans Systeme.io, aux couleurs de la charte Hormones en Clair
 (crème, sauge profond, boutons terracotta profond, Fraunces + DM Sans).
 
 | Fichier | Où le coller |
 |---|---|
-| `1-questionnaire.html` | Page « Questionnaire » (écran d'accueil, sécurité, 12 questions, consentement, aperçu du profil) |
-| `2-resultat.html` | Page « Résultat » (explication + 3 gestes + bouton vers ton accompagnement) |
+| `1-questionnaire.html` | Page « Questionnaire » (accueil, sécurité, 12 questions, consentement, aperçu du profil) |
+| `2-resultat-perimenopause.html` | Page « Résultat – Périménopause » |
+| `2-resultat-menopause.html` | Page « Résultat – Ménopause » |
+| `2-resultat-sopk.html` | Page « Résultat – SOPK » |
+| `2-resultat-contexte.html` | Page « Résultat – Contexte » |
+
+Chaque bloc de résultat fait moins de 4 000 caractères : il se colle sans problème dans
+l'élément « Code HTML ». Le texte s'affiche même si le JavaScript est bloqué ; le petit
+script en bas ajoute seulement les lignes personnalisées (objectif prioritaire, second
+profil, suivi médical).
 
 ## Comment ça marche
 
 ```
 Instagram (lien en bio)
    ↓
-[1] Page Questionnaire ── calcule le profil (tout se passe dans le navigateur)
-   ↓ selon le profil
-[2] Page d'inscription du profil (formulaire Systeme.io : prénom + email)
-   ↓  → règle d'automatisation : tag du profil + séquence d'emails du profil
-[3] Page Résultat détaillé (lit le profil et affiche le bon texte)
+Page Questionnaire ── calcule le profil (tout se passe dans le navigateur)
+   ↓ redirige selon le profil
+Page d'inscription du profil (formulaire Systeme.io : prénom + email)
+   ↓ étape suivante du tunnel   → règle : tag du profil + séquence d'emails
+Page Résultat du profil (explication + 3 gestes)
 ```
 
 Les réponses détaillées (données de santé) **ne quittent jamais le navigateur** : seul le
-profil obtenu arrive dans Systeme.io, sous forme de tag. C'est le plus simple côté RGPD.
+profil obtenu arrive dans Systeme.io, sous forme de tag.
 
-## Étape 1 : créer le tunnel
+## Étape 1 : créer le tunnel (l'ordre des étapes compte)
 
-Dans Systeme.io : **Tunnels → Créer** (objectif « Construire ta liste d'audience »). Crée ces étapes :
+Dans Systeme.io : **Tunnels → Créer** (objectif « Construire ta liste d'audience »).
+Crée les étapes **dans cet ordre**, pour que chaque inscription mène à son propre résultat :
 
-1. **Questionnaire** : une page vierge.
-2. **Profil – Périménopause**, **Profil – Ménopause**, **Profil – SOPK**, **Profil – Contexte** :
-   4 pages de capture (fais-en une, puis duplique-la).
-3. **Résultat** : une page de remerciement.
+1. Questionnaire
+2. Inscription – Périménopause → 3. Résultat – Périménopause
+4. Inscription – Ménopause → 5. Résultat – Ménopause
+6. Inscription – SOPK → 7. Résultat – SOPK
+8. Inscription – Contexte → 9. Résultat – Contexte
+
+Astuce : construis la paire Périménopause (inscription + résultat), puis duplique-la 3 fois
+et change seulement le texte.
 
 ## Étape 2 : coller le questionnaire
 
 1. Ouvre l'éditeur de la page **Questionnaire**.
-2. Ajoute une section, puis un élément **« Code HTML personnalisé »** (Raw HTML).
+2. Ajoute une section, puis un élément **« Code HTML »** (Raw HTML).
 3. Colle **tout** le contenu de `1-questionnaire.html`.
 4. Dans le code, cherche `CONFIG` et remplace les 4 adresses `optinUrls` par les URL de tes
-   4 pages d'inscription (bouton « Copier l'URL » de chaque étape).
+   4 pages **d'inscription** (bouton « Copier l'URL » de chaque étape).
 5. Mets le fond de la page en crème `#F6F0E6` pour que le bloc se fonde dans la page.
 
 ## Étape 3 : les 4 pages d'inscription
@@ -54,20 +67,21 @@ Sur chaque page de capture :
   Hormones en Clair et pouvoir m'en désinscrire à tout moment. »
 - **Mention sous le formulaire** : « Ce questionnaire est une orientation, pas un diagnostic.
   Tes données ne sont jamais revendues ni partagées. » + lien vers ta politique de confidentialité.
-- **Action après envoi** : « Ouvrir une URL » vers la page **Résultat** (même URL pour les 4).
+- **Action après envoi** : laisse le réglage par défaut, « aller à l'étape suivante »
+  (c'est la page Résultat du même profil, grâce à l'ordre de l'étape 1).
 
-## Étape 4 : coller le résultat
+## Étape 4 : les 4 pages Résultat
 
-1. Page **Résultat** → élément **« Code HTML personnalisé »** → colle `2-resultat.html`.
-2. Dans `CONFIG` :
-   - `quizUrl` : l'URL de la page Questionnaire (pour le bouton « Refaire le questionnaire »).
-   - `cta.url` : ta page de prise de rendez-vous (appel découverte / consultation). Tant
-     qu'elle est vide, le bouton n'apparaît pas.
-   - `secondaryLink.url` : ton Instagram ou, plus tard, la liste d'attente du programme.
+1. Ouvre la page **Résultat – Périménopause** → ajoute un élément **« Code HTML »**.
+2. Colle le contenu de `2-resultat-perimenopause.html`. Même chose pour les 3 autres pages,
+   avec le fichier du profil correspondant.
+3. Sous le bloc, ajoute un **bouton Systeme.io classique** (terracotta profond `#A0502F`,
+   texte crème) : « Réserver mon appel découverte », vers ta page de rendez-vous ou de
+   consultation. Tu peux ajouter un lien Instagram ou, plus tard, la liste d'attente du programme.
+4. Mets le fond de la page en crème `#F6F0E6`.
 
-Si la visiteuse ouvre la page sur un autre appareil, le profil peut être passé dans l'adresse :
-`…/resultat?p=perimenopause` (ou `menopause`, `sopk`, `contexte`). Pratique pour le lien
-« Revoir mon résultat » dans l'email 1.
+Dans l'éditeur, le bloc s'affiche sans les lignes personnalisées : c'est normal, elles
+apparaissent seulement pour une visiteuse qui vient de faire le questionnaire.
 
 ## Étape 5 : automatisations (tags + emails)
 
@@ -88,7 +102,7 @@ programme et liste d'attente J14).
 
 ## Personnaliser les textes
 
-- Textes des 4 résultats : objet `RESULTS` dans `2-resultat.html`.
+- Textes des 4 résultats : directement dans chaque fichier `2-resultat-….html` (texte lisible, sans code à toucher).
 - Questions et réponses : `SAFETY` et `QUESTIONS` dans `1-questionnaire.html`.
 - Barème : fonction `computeScores` dans `1-questionnaire.html` (chaque ligne = une ligne
   du tableau de la section 3 du document).
